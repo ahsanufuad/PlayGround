@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>جمع الحِصص</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#171c24;--cream:#f5efdf;--green:#207a57;--gold:#f6b91b;--red:#df5b4b}
+body{margin:0;font-family:"Tahoma","Arial",sans-serif;background:#efe5cc;color:var(--ink);overflow:hidden;overscroll-behavior:none}
+.app{height:100dvh;display:grid;grid-template-rows:auto 1fr auto;max-width:900px;margin:auto;position:relative;background:linear-gradient(135deg,#f8f1df 0 50%,#efe5cc 50%)}
+header{height:94px;padding:18px 24px 10px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid rgba(23,28,36,.08);z-index:5}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:58px;height:58px;border:3px solid var(--ink);border-radius:50%;background:var(--gold);display:grid;place-items:center;font-weight:900;font-size:27px;box-shadow:4px 4px 0 var(--ink)}
+.brand h1{font-size:26px;margin:0;line-height:1}.brand p{margin:7px 0 0;font-size:13px;color:#71705f}
+.stats{display:flex;gap:10px}.stat{min-width:84px;border:2px solid var(--ink);border-radius:15px;padding:8px 12px;background:white;box-shadow:3px 3px 0 rgba(23,28,36,.12);text-align:center}.stat b{display:block;font-size:21px}.stat span{font-size:11px;color:#777}.stat.target{background:#dcefdc}.stat.timer{background:#fff1c9}
+main{position:relative;display:grid;place-items:center;padding:14px 18px 8px;overflow:hidden}.table{width:min(760px,94%);height:min(560px,68dvh);position:relative;border:3px solid var(--ink);border-radius:32px;background:#fbf8ed;box-shadow:10px 10px 0 rgba(23,28,36,.11);overflow:hidden}.table:before{content:"";position:absolute;inset:18px;border:2px dashed #ddd3b7;border-radius:20px}.paper{position:absolute;width:150px;height:150px;border:2px solid var(--ink);border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:#fff;box-shadow:6px 7px 0 rgba(23,28,36,.12);transition:.25s transform,.25s opacity}.paper.click{transform:scale(.82) rotate(-4deg);opacity:0}.paper .symbol{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:40px;font-weight:900}.paper .price{font-size:22px;font-weight:900}.paper.green{top:15%;right:10%}.paper.green .symbol{background:#d5edda}.paper.orange{top:38%;left:12%}.paper.orange .symbol{background:#ffe0ad}.paper.blue{right:34%;bottom:8%}.paper.blue .symbol{background:#cae8eb}.paper.pink{top:12%;left:24%}.paper.pink .symbol{background:#f6c9c5}.coin-stack{position:absolute;left:7%;bottom:5%;width:125px;height:125px}.coin{position:absolute;width:72px;height:72px;border:3px solid var(--ink);border-radius:50%;background:var(--gold);display:grid;place-items:center;font-weight:bold;font-size:23px;box-shadow:3px 4px 0 rgba(23,28,36,.18)}.coin:nth-child(1){left:0;top:20px}.coin:nth-child(2){left:38px;top:0}.coin:nth-child(3){left:48px;top:52px}.coin:nth-child(4){left:8px;top:63px}
+.pick-grid{position:absolute;direction:ltr;right:18px;top:50%;transform:translateY(-50%);display:grid;grid-template-columns:repeat(2,58px);gap:8px}.pick{direction:rtl;width:58px;height:58px;border:2px solid var(--ink);border-radius:50%;background:#fff;font-size:17px;font-weight:900;cursor:pointer;box-shadow:3px 3px 0 rgba(23,28,36,.12);transition:.12s}.pick:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+footer{height:74px;padding:8px 24px 14px;display:flex;align-items:center;justify-content:center}.paybar{width:min(760px,94%);display:flex;align-items:center;justify-content:space-between}.basket{display:flex;align-items:center;gap:9px}.basket-box{width:54px;height:54px;border:2px solid var(--ink);border-radius:14px;background:#dcefdc;display:grid;place-items:center;font-size:25px}.basket strong{font-size:16px}.basket small{display:block;color:#777;margin-top:3px}.pay-btn{border:2px solid var(--ink);border-radius:16px;background:var(--green);color:white;height:54px;padding:0 28px;font-size:18px;font-weight:bold;box-shadow:5px 5px 0 var(--ink);cursor:pointer}.pay-btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.overlay{position:absolute;inset:0;background:rgba(245,239,223,.92);z-index:10;display:grid;place-items:center;text-align:center}.overlay.hidden{display:none}.modal{border:3px solid var(--ink);border-radius:26px;background:white;padding:28px 34px;box-shadow:9px 9px 0 var(--ink);width:min(390px,86%)}.modal .mascot{font-size:62px}.modal h2{margin:8px 0}.modal p{color:#666;margin:8px 0 18px}.modal button{border:2px solid var(--ink);border-radius:14px;background:var(--gold);height:50px;padding:0 24px;font-weight:bold;font-size:17px;box-shadow:4px 4px 0 var(--ink);cursor:pointer}
+.toast{position:absolute;top:105px;left:50%;transform:translate(-50%,-20px);background:var(--ink);color:white;border-radius:12px;padding:10px 16px;opacity:0;transition:.25s;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:600px){header{height:82px;padding:10px 12px}.logo{width:48px;height:48px;font-size:22px}.brand h1{font-size:20px}.brand p{display:none}.stats{gap:5px}.stat{min-width:58px;padding:6px 7px}.stat b{font-size:17px}.table{height:64dvh;width:94%;border-radius:24px}.paper{width:118px;height:118px;border-radius:17px}.paper .symbol{width:58px;height:58px;font-size:31px}.paper.green{top:12%;right:7%}.paper.pink{top:10%;left:9%}.paper.orange{top:40%;left:5%}.paper.blue{right:30%;bottom:6%}.pick-grid{grid-template-columns:repeat(2,48px);right:8px}.pick{width:48px;height:48px}.coin-stack{left:3%;bottom:3%;transform:scale(.78)}footer{height:66px;padding:6px 12px 10px}.basket-box{width:46px;height:46px}.pay-btn{height:48px;padding:0 18px;font-size:16px}.basket strong{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">ج</div><div><h1>جمع الحِصص</h1><p>مغامرة المتجر الذكية</p></div></div><div class="stats"><div class="stat target"><b id="level">١</b><span>المستوى</span></div><div class="stat timer"><b id="time">60</b><span>ثانية</span></div><div class="stat"><b id="score">0</b><span>النقاط</span></div></div></header>
+<main><div class="table" id="table">
+<div class="paper green" data-price="25" data-icon="🥑"><div class="symbol">🥑</div><div class="price">25 جنيه</div></div>
+<div class="paper orange" data-price="15" data-icon="🍊"><div class="symbol">🍊</div><div class="price">15 جنيه</div></div>
+<div class="paper blue" data-price="10" data-icon="🥛"><div class="symbol">🥛</div><div class="price">10 جنيه</div></div>
+<div class="paper pink" data-price="20" data-icon="🍎"><div class="symbol">🍎</div><div class="price">20 جنيه</div></div>
+<div class="coin-stack"><div class="coin">5</div><div class="coin">10</div><div class="coin">20</div><div class="coin">1</div></div>
+</div></main>
+<footer><div class="paybar"><div class="basket"><div class="basket-box" id="basket">🧺</div><div><strong id="total">المطلوب: 40 جنيه</strong><small id="basketText">سلتك فارغة</small></div></div><button class="pay-btn" id="pay">ادفع الآن</button></div></footer>
+<div class="toast" id="toast"></div>
+<div class="overlay" id="overlay"><div class="modal"><div class="mascot">🧺</div><h2 id="modalTitle">جاهز للتسوق؟</h2><p id="modalText">اجمع المنتجات واختر مجموعتها بالدقة!</p><button id="start">ابدأ اللعب</button></div></div>
+</div>
+<script>
+const papers=[...document.querySelectorAll(".paper")];
+let score=0,level=1,total=40,cart=0,seconds=60,timer=null,playing=false;
+const $=id=>document.getElementById(id);
+function newRound(){cart=0; total=[40,50,55,70,80][(level-1)%5]; $("total").textContent="المطلوب: "+total+" جنيه"; $("basketText").textContent="سلتك فارغة"; $("basket").textContent="🧺"; papers.forEach(p=>p.classList.remove("click"));}
+function toast(t){const x=$("toast");x.textContent=t;x.classList.add("show");clearTimeout(x._t);x._t=setTimeout(()=>x.classList.remove("show"),900)}
+papers.forEach(p=>p.addEventListener("click",()=>{if(!playing||p.classList.contains("click")||cart+Number(p.dataset.price)>total)return; p.classList.add("click");cart+=Number(p.dataset.price);$("basket").textContent=p.dataset.icon;$("basketText").textContent="في السلة: "+cart+" جنيه";}));
+$("pay").onclick=()=>{if(!playing)return;if(cart===total){score+=10+seconds;level++;$("score").textContent=score;$("level").textContent=["١","٢","٣","٤","٥","٦","٧","٨","٩","١٠"][level-1]||level;toast("رائع! دفعة دقيقة");newRound()}else toast(cart<total?"المبلغ أقل من المطلوب":"المبلغ يتجاوز المطلوب")};
+function tick(){seconds--;$("time").textContent=seconds;if(seconds<=0){playing=false;clearInterval(timer);$("modalTitle").textContent="انتهى الوقت";$("modalText").textContent="حققت "+score+" نقطة — حاول مجددًا!";$("start").textContent="إعادة اللعب";$("overlay").classList.remove("hidden")}}
+$("start").onclick=()=>{if(!playing&&seconds<=0){score=0;level=1;seconds=60;$("score").textContent="0";$("level").textContent="١"}seconds=60;$("time").textContent="60";$("overlay").classList.add("hidden");playing=true;newRound();clearInterval(timer);timer=setInterval(tick,1000)};
+</script>
+</body>
+</html>
